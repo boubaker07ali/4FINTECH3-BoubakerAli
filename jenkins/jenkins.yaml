@@ -1,0 +1,49 @@
+# Configuration de Jenkins en code (plugin Configuration as Code)
+jenkins:
+  systemMessage: "Projet DevOps - Boubaker Ali - 4FINTECH3"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          name: Boubaker Ali
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: http://localhost:8080/
+    adminAddress: jenkins@devops.local
+  mailer:
+    smtpHost: localhost
+    smtpPort: "1025"
+  sonarGlobalConfiguration:
+    buildWrapperEnabled: true
+    installations:
+      - name: SonarQube
+        serverUrl: http://localhost:9000
+        credentialsId: sonar-token
+
+jobs:
+  - script: >
+      pipelineJob('Projet-DevOps') {
+        description('CI/CD : Git, Maven, SonarQube, Docker Hub, Kubernetes')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${GIT_REPO_URL}') }
+                branch('main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        properties {
+          pipelineTriggers { triggers { pollSCM { scmpoll_spec('H/2 * * * *') } } }
+        }
+      }
