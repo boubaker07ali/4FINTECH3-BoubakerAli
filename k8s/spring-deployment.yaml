@@ -6,6 +6,8 @@ metadata:
   namespace: devops
 data:
   SPRING_DATASOURCE_URL: jdbc:mysql://mysql-service:3306/springdb
+  # Une connexion par requete : le Service repartit vraiment les appels (et les mesures de Prometheus) entre les 2 Pods
+  SERVER_TOMCAT_MAX_KEEP_ALIVE_REQUESTS: "1"
 ---
 # 2. Identifiants (base64 = encodage, pas chiffrement)
 apiVersion: v1
