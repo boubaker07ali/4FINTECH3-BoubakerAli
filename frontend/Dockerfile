@@ -16,6 +16,7 @@ RUN npm run build
 
 # Etape 4 : image finale, nginx sert les fichiers statiques. Node n'est plus dedans.
 FROM nginx:alpine
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
 EXPOSE 80
