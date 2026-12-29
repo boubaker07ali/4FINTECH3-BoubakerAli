@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../k8s"
 
+# Le cluster vient de sortir de pause : on attend que son API reponde
+for i in $(seq 1 60); do kubectl get --raw=/readyz >/dev/null 2>&1 && break; sleep 3; done
+
 # Ordre : namespace, puis Back-End (son Secret est lu par MySQL), MySQL, Front-End.
 # sed remplace les deux mots DOCKERHUB_USER et IMAGE_TAG par les vraies valeurs.
 for f in 00-namespace.yaml spring-deployment.yaml mysql-deployment.yaml frontend-deployment.yaml; do

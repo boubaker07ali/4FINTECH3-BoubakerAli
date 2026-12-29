@@ -52,6 +52,7 @@ pipeline {
                 withSonarQubeEnv('SonarQube') { sh 'bash scripts/sonarqube.sh attendre' }
                 timeout(time: 5, unit: 'MINUTES') { waitForQualityGate abortPipeline: true }
             }
+            post { always { sh 'bash scripts/sonarqube.sh stop' } }   // libere 2 Go de RAM pour la suite
         }
 
         stage('Package') {
@@ -102,7 +103,7 @@ pipeline {
 
     post {
         always {
-            sh 'bash scripts/sonarqube.sh stop || true'   // libere 2 Go de RAM
+            sh 'bash scripts/sonarqube.sh stop'
             sh 'docker logout || true'
             sh 'docker image prune -f || true'
         }

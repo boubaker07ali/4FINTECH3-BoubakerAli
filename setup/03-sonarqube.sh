@@ -9,7 +9,7 @@ J=http://localhost:8080
 
 step "SonarQube : conteneur avec memoire limitee"
 if ! docker ps -a --format '{{.Names}}' | grep -qx sonarqube; then
-  docker run -d --name sonarqube -p 9000:9000 \
+  docker run -d --name sonarqube --cpus=4 -p 9000:9000 \
     -v sonar-data:/opt/sonarqube/data -v sonar-ext:/opt/sonarqube/extensions \
     -e SONAR_WEB_JAVAOPTS="-Xmx384m -Xms128m" -e SONAR_CE_JAVAOPTS="-Xmx512m -Xms128m" \
     -e SONAR_SEARCH_JAVAOPTS="-Xmx512m -Xms512m" sonarqube:community >/dev/null

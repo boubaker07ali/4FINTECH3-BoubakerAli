@@ -7,12 +7,11 @@ step() { echo "[$(date +%H:%M:%S)] ==== $*"; }
 step "1/7 Reglages noyau exiges par SonarQube (Elasticsearch)"
 cat > /etc/sysctl.d/99-devops.conf <<'CONF'
 vm.max_map_count=524288
-vm.swappiness=30
+vm.swappiness=60
 fs.inotify.max_user_instances=512
 # Garde de la memoire libre et non morcelee : sinon WSL refuse parfois les connexions depuis Windows
-vm.min_free_kbytes=262144
-vm.compaction_proactiveness=60
-vm.watermark_scale_factor=200
+vm.min_free_kbytes=131072
+vm.compaction_proactiveness=40
 CONF
 sysctl -q -p /etc/sysctl.d/99-devops.conf || true
 
