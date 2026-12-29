@@ -48,8 +48,9 @@ pipeline {
 
         stage('Quality Gate') {
             steps {
-                // SonarQube previent Jenkins par webhook. Si le seuil n'est pas atteint, le pipeline s'arrete ici.
-                timeout(time: 10, unit: 'MINUTES') { waitForQualityGate abortPipeline: true }
+                // On attend la fin du calcul, puis on lit le resultat. Si le seuil n'est pas atteint, le pipeline s'arrete ici.
+                withSonarQubeEnv('SonarQube') { sh 'bash scripts/sonarqube.sh attendre' }
+                timeout(time: 5, unit: 'MINUTES') { waitForQualityGate abortPipeline: true }
             }
         }
 
