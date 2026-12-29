@@ -8,7 +8,7 @@ import tn.esprit.backend.service.IEntrepriseService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/entreprise")
+@RequestMapping({"/entreprise", "/entreprises"})
 @AllArgsConstructor
 @CrossOrigin("*")
 public class EntrepriseController {
@@ -35,7 +35,7 @@ public class EntrepriseController {
         return entrepriseService.getEntrepriseById(id);
     }
 
-    @GetMapping("/all")
+    @GetMapping({"", "/all"})
     public List<Entreprise> getAllEntreprises() {
         return entrepriseService.getAllEntreprises();
     }
